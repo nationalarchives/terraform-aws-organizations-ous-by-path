@@ -144,7 +144,7 @@ No resources.
 | <a name="input_name_path_delimiter"></a> [name\_path\_delimiter](#input\_name\_path\_delimiter) | Delimiter used to join names in the name\_path attribute of each OU. | `string` | `"/"` | no |
 | <a name="input_organization_id"></a> [organization\_id](#input\_organization\_id) | The ID of the AWS Organization. If not provided, the module will attempt to discover it using a data source. Has no effect when the module is used as a data source. | `string` | `null` | no |
 | <a name="input_organization_root_id"></a> [organization\_root\_id](#input\_organization\_root\_id) | The Root ID of the AWS Organization. If not provided, the module will attempt to discover it using a data source. Has no effect when the module is used as a data source. | `string` | `null` | no |
-| <a name="input_organization_structure"></a> [organization\_structure](#input\_organization\_structure) | The structure of OUs to manage as a map of maps. If not provided, this module will function as a data source. | `any` | `{}` | no |
+| <a name="input_organization_structure"></a> [organization\_structure](#input\_organization\_structure) | The structure of OUs to manage as a map of maps. If not provided, this module will function as a data source. | `any` | `null` | no |
 | <a name="input_static_tags_key"></a> [static\_tags\_key](#input\_static\_tags\_key) | A key that will be ignored within organization\_structure, and will instead be used to define a map of tags on the OU. | `string` | `"@tags"` | no |
 
 ## Outputs
