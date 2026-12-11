@@ -1,5 +1,5 @@
 locals {
-  is_resource = length(var.organization_structure) > 0 ? true : false
+  is_resource = var.organization_structure != null ? true : false
 }
 
 module "data" {

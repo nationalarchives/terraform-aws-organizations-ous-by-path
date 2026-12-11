@@ -48,7 +48,7 @@ variable "organization_root_id" {
 variable "organization_structure" {
   description = "The structure of OUs to manage as a map of maps. If not provided, this module will function as a data source."
   type        = any
-  default     = {}
+  default     = null
 }
 
 variable "static_tags_key" {
