@@ -33,16 +33,13 @@ variable "name_path_delimiter" {
   default     = "/"
 }
 
-variable "organization_id" {
-  description = "The ID of the AWS Organization. If not provided, the module will attempt to discover it using a data source. Has no effect when the module is used as a data source."
-  type        = string
-  default     = null
-}
-
-variable "organization_root_id" {
-  description = "The Root ID of the AWS Organization. If not provided, the module will attempt to discover it using a data source. Has no effect when the module is used as a data source."
-  type        = string
-  default     = null
+variable "organization" {
+  description = "A map of Organization values id and root_id. Use this object when the IDs may not be known until apply. If not provided, the module will attempt to discover the values using a data source. Has no effect when the module is used as a data source."
+  type = object({
+    id      = string
+    root_id = string
+  })
+  default = null
 }
 
 variable "organization_structure" {
