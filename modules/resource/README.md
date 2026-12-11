@@ -72,20 +72,20 @@ resource "aws_organizations_policy_attachment" "scp" {
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.10.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.55.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 4.55.0 |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
 
 ## Modules
 
 | Name | Source | Version |
-|------|--------|---------|
+| ---- | ------ | ------- |
 | <a name="module_l1"></a> [l1](#module\_l1) | ./modules/ou_level | n/a |
 | <a name="module_l2"></a> [l2](#module\_l2) | ./modules/ou_level | n/a |
 | <a name="module_l3"></a> [l3](#module\_l3) | ./modules/ou_level | n/a |
@@ -95,26 +95,25 @@ resource "aws_organizations_policy_attachment" "scp" {
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_organizations_organization.org](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/organizations_organization) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_cascading_tags_key"></a> [cascading\_tags\_key](#input\_cascading\_tags\_key) | A key that will be ignored within organization\_structure, and will instead be used to define a map of tags for the OU. These tags will cascade to child OUs if the same key isn't defined on a nested OU. | `string` | `"Vtags"` | no |
 | <a name="input_include_child_accounts"></a> [include\_child\_accounts](#input\_include\_child\_accounts) | Include direct child AWS accounts in the output, increases the number of API calls when enabled. | `bool` | `false` | no |
 | <a name="input_include_descendant_accounts"></a> [include\_descendant\_accounts](#input\_include\_descendant\_accounts) | Include descendant AWS accounts in the output, increases complexity when enabled. | `bool` | `false` | no |
 | <a name="input_name_path_delimiter"></a> [name\_path\_delimiter](#input\_name\_path\_delimiter) | Delimiter used to join names in the name\_path attribute of each OU. | `string` | `"/"` | no |
-| <a name="input_organization_id"></a> [organization\_id](#input\_organization\_id) | The ID of the AWS Organization. If not provided, the module will attempt to discover it using a data source. | `string` | `null` | no |
-| <a name="input_organization_root_id"></a> [organization\_root\_id](#input\_organization\_root\_id) | The Root ID of the AWS Organization. If not provided, the module will attempt to discover it using a data source. | `string` | `null` | no |
+| <a name="input_organization"></a> [organization](#input\_organization) | A map of Organization values id and root\_id. Use this object when the IDs may not be known until apply. If not provided, the module will attempt to discover the values using a data source. Has no effect when the module is used as a data source. | <pre>object({<br/>    id      = string<br/>    root_id = string<br/>  })</pre> | `null` | no |
 | <a name="input_organization_structure"></a> [organization\_structure](#input\_organization\_structure) | The structure of OUs to manage as a map of maps. | `any` | n/a | yes |
 | <a name="input_static_tags_key"></a> [static\_tags\_key](#input\_static\_tags\_key) | A key that will be ignored within organization\_structure, and will instead be used to define a map of tags on the OU. | `string` | `"@tags"` | no |
 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_by_id"></a> [by\_id](#output\_by\_id) | Map of managed OUs indexed by id. |
 | <a name="output_by_name_path"></a> [by\_name\_path](#output\_by\_name\_path) | Map of managed OUs indexed by name\_path. |
 | <a name="output_list"></a> [list](#output\_list) | List of managed OUs with added attributes name\_path and org\_path. |
